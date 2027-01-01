@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ video['title'] }} · Gagan's Tutorials{% endblock %}
+{% block content %}
+  <video controls autoplay muted playsinline
+         poster="{{ url_for('static', filename='posters/' ~ video['slug'] ~ '.jpg') }}"
+         src="{{ url_for('static', filename='videos/' ~ video['slug'] ~ '.mp4') }}"></video>
+  <span class="tag">{{ video['category'] }}</span>
+  <h1>{{ video['title'] }}</h1>
+  <p>{{ video['description'] }}</p>
+  <h2>Watch next</h2>
+  <div class="row">{% for v in more %}{% include "card.html" %}{% endfor %}</div>
+{% endblock %}

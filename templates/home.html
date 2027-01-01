@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if not search %}
+  <section class="hero">
+    <h1>Learn cloud, one short lesson at a time.</h1>
+    <p>Linux, AWS and DevOps tutorials.</p>
+    <a class="button" href="{{ url_for('watch', slug='aws-vpc') }}">&#9654; Start with VPCs</a>
+  </section>
+  {% endif %}
+  {% for category, videos in categories.items() %}
+    <h2>{{ category }}</h2>
+    <div class="row">{% for v in videos %}{% include "card.html" %}{% endfor %}</div>
+  {% else %}
+    <p class="empty">No tutorials match "{{ search }}".</p>
+  {% endfor %}
+{% endblock %}

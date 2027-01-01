@@ -1,0 +1,5 @@
+<a class="card" href="{{ url_for('watch', slug=v['slug']) }}">
+  <img src="{{ url_for('static', filename='posters/' ~ v['slug'] ~ '.jpg') }}" alt="">
+  <h3>{{ v['title'] }}</h3>
+  <p>{{ v['description'] }}</p>
+</a>
